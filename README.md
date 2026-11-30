@@ -2,6 +2,29 @@
 
 Background Windows voice assistant that recognizes speech locally and forwards voice commands to the Claude desktop app (untested).
 
+> **Status: UNTESTED.** The English version of the assistant has not been run or tested, and its own tests have not been run. The CI gates of this repository check the blueprint scaffold; for the assistant they only check Ruff lint and formatting.
+
+## Product
+
+The product is the voice assistant in [assistant/](assistant/README.md): a background Windows program that listens to the microphone, recognizes Polish speech locally with a Vosk model, and pastes the recognized commands into the Claude desktop app. "Start" switches forwarding on and "stop" switches it off.
+
+The program, its messages and its documentation are in English. The spoken language is still Polish: the recognition data is in the "Polish language profile" block of `assistant/assistant.py`, the model name is in `MODEL_DIR`, and the test utterances are Polish. Changing them would change behavior; an English-speaking version needs another speech model and its own profile.
+
+## Origin
+
+The baseline is the newer English version (2026-11-27) of two local copies of the assistant. The older Polish version (2026-10-23) has the same code structure. The program was not changed: only Ruff formatting and `noqa` comments were applied, and the syntax tree is identical to the baseline. See [ADR-0002](docs/adr/0002-voice-assistant-baseline.md).
+
+## Run
+
+See [assistant/README.md](assistant/README.md). The assistant has its own Python environment and requirements, separate from the `uv` environment of the scaffold. Not included in this repository:
+
+- the Vosk speech model, which must be downloaded;
+- the two Claude Code hooks named in that README, which are optional for forwarding text but required for conversation mode and for reading answers aloud.
+
+Before running it, note that while forwarding is on, the program sends everything it recognizes to the active Claude window, briefly replaces the clipboard, and writes everything it recognizes, also in standby, to `assistant/assistant.log` (ignored by Git).
+
+The code in `src/`, its tests, `evals/` and `.env.example` are the blueprint's offline scaffold; the assistant does not use them or any API key.
+
 ## Install a delivered ZIP
 
 Ask an AI assistant with local filesystem and terminal access to follow the ZIP installation

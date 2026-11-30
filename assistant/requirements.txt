@@ -1,0 +1,5 @@
+vosk==0.3.45
+sounddevice
+pynput
+pyperclip
+pywin32

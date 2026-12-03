@@ -25,6 +25,11 @@ Before running it, note that while forwarding is on, the program sends everythin
 
 The code in `src/`, its tests, `evals/` and `.env.example` are the blueprint's offline scaffold; the assistant does not use them or any API key.
 
+## Supported assistants
+
+The rules are in `AGENTS.md`. Codex reads it directly; `CLAUDE.md` imports it for Claude Code and
+`.gemini/settings.json` points Gemini CLI to it. With any other assistant, ask it to read `AGENTS.md` first.
+
 ## Install a delivered ZIP
 
 Ask an AI assistant with local filesystem and terminal access to follow the ZIP installation

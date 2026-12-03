@@ -1,5 +1,8 @@
 # Working rules for AI assistants
 
+These rules apply to every AI assistant, whatever its model or vendor. An assistant that does not load this
+file automatically must read it before doing any work here.
+
 ## Install a delivered project from a ZIP (AI-assisted)
 
 When the owner asks to install a project from a ZIP, perform the following steps on the machine that holds the archive. Read this section directly from the ZIP before extracting it. Do not run the project generator to install an already delivered project.
@@ -43,7 +46,7 @@ Keep repositories private by default. Before changing a private repository to pu
 - Do only what the owner asked. If a request is unclear or can be read two ways, ask before acting.
 - Never push to `main` and never force-push. Work on a branch and open a pull request. (The one-time initial publication of a new project to its own empty repository, after explicit owner authorization, is the only exception.)
 - Before every commit run these commands in this order and stop at the first failure: `uv sync --locked --dev`, `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy`, `uv run pytest`, `uv run python scripts/run_mock_demo.py`. If `scripts/test_bootstrap_ci.py` is present, also run `uv run python scripts/test_bootstrap_ci.py` before committing. Do not commit if anything fails. Change dependencies only with `uv add <package>` (runtime) or `uv add --dev <package>` (test and lint tools) and commit `uv.lock` together with `pyproject.toml`.
-- Everything written into the repository is in English even when the owner speaks another language: README and other docs, code comments, commit messages, pull request titles and text, and the GitHub repository description. Commits and pull requests use Conventional Commits (`feat:`, `fix:`, `chore:`).
+- Everything written into the repository is in English even when the owner speaks another language: README and other docs, code comments, commit messages, pull request titles and text, and the GitHub repository description. Commits and pull requests use Conventional Commits (`feat:`, `fix:`, `chore:`) and carry no tool or vendor attribution lines.
 - Never commit secrets. `.env` stays local; only `.env.example` is tracked.
 - Merging, deleting files, branches or repositories, and anything else irreversible need the owner's explicit "yes" in the current conversation.
 - If any command fails: stop, say in plain words what failed and in what state the work was left, and what to do next. Never continue silently and never report success.
